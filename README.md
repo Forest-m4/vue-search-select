@@ -1,75 +1,64 @@
-# Nuxt Minimal Starter
+# Vue Search Select
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Простой компонент поиска с автодополнением на **Vue 3 / Nuxt 4** с TailwindCSS.
 
-## Setup
+## Структура проекта
 
-Make sure to install dependencies:
+- `components/SearchSelect.vue` — сам компонент поиска.
+- `app.vue` — пример использования.
+- `nuxt.config.ts` — конфигурация Nuxt 4 и TailwindCSS.
+- `server/api/search.get.ts` API эндпоинт для серверного поиска
+
+## Установка
+
+1. Клонирование репозитория:
 
 ```bash
-# npm
+git clone https://github.com/ваш-username/vue-search-select.git
+cd vue-search-select
+```
+
+2. Устанавливаем зависимости:
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Запуск проекта
 
-Start the development server on `http://localhost:3000`:
+В режиме разработки:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Откройте в браузере: [http://localhost:3000](http://localhost:3000)
 
-Build the application for production:
+## Как проверить компонент
 
-```bash
-# npm
-npm run build
+1. **Локальный поиск**: введите "Яб" → покажет "Яблоко"
+2. **Серверный поиск**: введите "Арб" → через 300ms покажет "Арбуз"
+3. **Ошибка**: введите "Кокос" → ошибка "Не найдено"
+4. **Debounce**: быстрый ввод "А"→"Ан"→"Ана" → один запрос
+5. **Отмена запросов**: введите "Ана", сразу "Арб" → второй запрос отменяет первый
+6. **Default value**: при загрузке выбран "Банан"
 
-# pnpm
-pnpm build
+## Настройка
 
-# yarn
-yarn build
+- Локальные элементы через `items`:
 
-# bun
-bun run build
+```ts
+const items = [
+  { value: 1, label: "Яблоко" },
+  { value: 2, label: "Банан" },
+];
 ```
 
-Locally preview production build:
+- Начальное выбранное значение через `default-value`.
+- URL для серверного поиска через `source-url`.
 
-```bash
-# npm
-npm run preview
+## Стек технологий
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- Nuxt 4
+- Vue 3
+- TailwindCSS
